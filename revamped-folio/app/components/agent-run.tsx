@@ -25,7 +25,6 @@ const runs: Run[] = [
     question: "What is he building?",
     steps: [
       { call: 'search_projects(status="active")', result: "Found OpenDual, OrthoAssist and Agent Approval Testkit" },
-      { call: 'read_repo("OpenDual")', result: "834 of 856 commits are his" },
     ],
     answer: "Mostly OpenDual, an open-source personal agent that runs on your own machine and joins your meetings.",
     gate: {
