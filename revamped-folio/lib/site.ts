@@ -1,6 +1,7 @@
 import type { IconType } from "react-icons";
 import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
 
+export const SITE = "https://www.gaurav.social"; // the bare domain redirects here
 export const EMAIL = "gauravpatilk11@gmail.com";
 export const GITHUB = "https://github.com/Gatt101";
 

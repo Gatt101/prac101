@@ -8,13 +8,21 @@ import { ApprovalDemo } from "../components/approval-demo";
 import { ProjectCard } from "../components/project-card";
 import { SectionHeading } from "../components/section-heading";
 
-const title = "All projects";
-const description = "Current projects by Gaurav Patil, and earlier work from research tools to college builds.";
+const title = "AI agent projects";
+const description = "OpenDual, OrthoAssist and other AI projects by Gaurav Patil, plus earlier work from research tools to college builds.";
 
 export const metadata: Metadata = {
   title,
   description,
-  openGraph: { title, description, url: "/projects", siteName: "Gaurav Patil", type: "website" },
+  openGraph: {
+    title,
+    description,
+    url: "/projects",
+    siteName: "Gaurav Patil",
+    type: "website",
+    // Setting openGraph here drops the image the root layout would pass down, so name it again
+    images: { url: "/opengraph-image.png", width: 1200, height: 630, alt: "Gaurav Patil, agentic AI engineer in Mumbai" },
+  },
 };
 
 const current = [

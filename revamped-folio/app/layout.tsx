@@ -1,5 +1,7 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { SITE } from "@/lib/site";
 import Footer from "./components/footer";
 import Header from "./components/header";
 import "./globals.css";
@@ -21,13 +23,15 @@ const martian = localFont({
 
 const title = "Gaurav Patil, agentic AI engineer";
 const description =
-  "I build AI agents that do real work and know when to ask. Healthcare agents at Digital Health Associates, and OpenDual, an open-source personal agent.";
+  "I’m Gaurav Patil, an AI engineer in Mumbai. I build healthcare agents at Digital Health Associates, and OpenDual, an open-source personal agent.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://gaurav.social"),
+  metadataBase: new URL(SITE),
   title: { default: title, template: "%s, Gaurav Patil" },
   description,
+  alternates: { canonical: "./" },
   openGraph: { title, description, url: "/", siteName: "Gaurav Patil", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { themeColor: "#08080a" };
@@ -45,6 +49,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Header />
         {children}
         <Footer />
+        <Analytics />
       </body>
     </html>
   );
