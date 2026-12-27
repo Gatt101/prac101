@@ -1,70 +1,95 @@
-"use client";
-import React from "react";
-import { InfiniteMovingCards } from "@/components/ui/infinite-moving-cards";
-import { Workflow } from "lucide-react";
-import { AnnotatedWord } from "@/components/ui/annotated-heading";
+import {
+  SiClaude,
+  SiDocker,
+  SiExpo,
+  SiFastapi,
+  SiGithubactions,
+  SiGooglecloud,
+  SiGooglegemini,
+  SiLangchain,
+  SiMongodb,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiOpenai,
+  SiOpencv,
+  SiPostgresql,
+  SiPython,
+  SiPytorch,
+  SiReact,
+  SiRedis,
+  SiSpringboot,
+  SiTypescript,
+  SiVercel,
+} from "react-icons/si";
+import { BrandIcon } from "@/components/ui/brand-icon";
+import { MarqueeGroup, MarqueeRow } from "@/components/ui/marquee";
+import type { Icon } from "@/lib/site";
+import { SectionHeading } from "./section-heading";
+
+type Tool = { name: string; icon: Icon; color?: string };
+
+const agentTools: Tool[] = [
+  { name: "LangGraph", icon: "/icons/langgraph.svg" },
+  { name: "MCP", icon: "/icons/modelcontextprotocol.svg" },
+  { name: "Claude", icon: SiClaude, color: "#D97757" },
+  { name: "OpenAI", icon: SiOpenai },
+  { name: "Gemini", icon: SiGooglegemini, color: "#8E75B2" },
+  { name: "LangChain", icon: SiLangchain },
+  { name: "Qdrant", icon: "/icons/qdrant.svg" },
+  { name: "FastAPI", icon: SiFastapi, color: "#14B8A6" },
+  { name: "PyTorch", icon: SiPytorch, color: "#EE4C2C" },
+  { name: "YOLO", icon: "/icons/ultralytics.svg" },
+  { name: "OpenCV", icon: SiOpencv, color: "#8F7BFF" },
+];
+
+const productionTools: Tool[] = [
+  { name: "Python", icon: SiPython, color: "#5B9BD5" },
+  { name: "TypeScript", icon: SiTypescript, color: "#4C94E0" },
+  { name: "Next.js", icon: SiNextdotjs },
+  { name: "React", icon: SiReact, color: "#61DAFB" },
+  { name: "Expo", icon: SiExpo },
+  { name: "Node.js", icon: SiNodedotjs, color: "#5FA04E" },
+  { name: "Java", icon: "/icons/java.svg" },
+  { name: "Spring Boot", icon: SiSpringboot, color: "#6DB33F" },
+  { name: "PostgreSQL", icon: SiPostgresql, color: "#7A9BFF" },
+  { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
+  { name: "Redis", icon: SiRedis, color: "#FF4438" },
+  { name: "Docker", icon: SiDocker, color: "#2496ED" },
+  { name: "Google Cloud", icon: SiGooglecloud, color: "#4285F4" },
+  { name: "GitHub Actions", icon: SiGithubactions, color: "#2088FF" },
+  { name: "Vercel", icon: SiVercel },
+];
+
+function ToolChip({ name, icon, color }: Tool) {
+  return (
+    <li className="mr-3 flex h-15 items-center gap-3 rounded-[14px] border border-line bg-linear-to-b from-[#19191c] to-[#131315] pr-6 pl-5 font-medium tracking-[-.01em] whitespace-nowrap md:mr-4 md:h-18 md:rounded-2xl md:text-lg">
+      <BrandIcon icon={icon} color={color} className="size-[22px] shrink-0 md:size-[26px]" />
+      {name}
+    </li>
+  );
+}
 
 export default function TechStackSection() {
   return (
-    <section className="relative flex flex-col items-center justify-center overflow-hidden rounded-md bg-black py-10 antialiased sm:py-14 lg:py-16">
-      <div className="absolute inset-x-0 top-1/2 h-40 -translate-y-1/2 bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-cyan-500/10 blur-3xl" />
-      <div className="relative mx-auto mb-7 max-w-6xl px-4 text-center sm:mb-9 sm:px-6">
-        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 text-xs font-medium text-cyan-200">
-          <Workflow className="h-3.5 w-3.5" aria-hidden="true" />
-          Toolbox
-        </div>
-        <h2 className="mb-3 font-serif text-3xl font-normal tracking-tight text-white sm:text-4xl lg:text-[2.85rem] leading-[1.15]">
-          Tools I Use to{" "}
-          <AnnotatedWord variant="purple-wavy" badge="Stack" badgeColor="purple">
-            Ship
-          </AnnotatedWord>
-        </h2>
-        <p className="mx-auto max-w-2xl text-sm leading-6 text-white/62 sm:text-base">
-          Technologies I use to build scalable and performant applications
-        </p>
-      </div>
-      <div className="relative mb-4 flex h-[4.25rem] w-full justify-center sm:h-[5rem]">
-        <InfiniteMovingCards
-          items={frameworksAndTools}
-          direction="right"
-          speed="slow"
-          className="mx-auto max-w-full sm:max-w-6xl lg:max-w-7xl"
-        />
-      </div>
-      <div className="relative flex h-[4.25rem] w-full justify-center sm:h-[5rem]">
-        <InfiniteMovingCards
-          items={languagesAndDatabases}
-          direction="left"
-          speed="slow"
-          className="max-w-full sm:max-w-6xl lg:max-w-7xl mx-auto"
-        />
-      </div>
+    <section id="tools" className="scroll-mt-0 overflow-hidden border-y border-line bg-[#0c0c0e] py-24 md:-scroll-mt-4 md:py-36">
+      <MarqueeGroup
+        heading={
+          <SectionHeading title="Tools I use to ship">
+            Agents and models on the first row. Everything that gets them into production on the second.
+          </SectionHeading>
+        }
+      >
+        <MarqueeRow>
+          {agentTools.map((tool) => (
+            <ToolChip key={tool.name} {...tool} />
+          ))}
+        </MarqueeRow>
+        <MarqueeRow reverse>
+          {productionTools.map((tool) => (
+            <ToolChip key={tool.name} {...tool} />
+          ))}
+        </MarqueeRow>
+      </MarqueeGroup>
     </section>
   );
 }
-const frameworksAndTools = [
-  { name: "Angular", icon: "devicon-angularjs-plain colored" },
-  { name: "NextJs", icon: "devicon-nextjs-plain colored" },
-  { name: "Spring Boot", icon: "devicon-spring-plain colored" },
-  { name: "Flask", icon: "devicon-flask-original colored" },
-  { name: "Node.js", icon: "devicon-nodejs-plain colored" },
-  { name: "Express.js", icon: "devicon-express-original" },
-  { name: "React", icon: "devicon-react-original colored" },
-  { name: "Prisma", icon: "devicon-prisma-original" },
-  { name: "Vercel", icon: "devicon-vercel-original colored" },
-  { name: "Tailwind CSS", icon: "devicon-tailwindcss-plain colored" },
-];
-
-const languagesAndDatabases = [
-  { name: "Java", icon: "devicon-java-plain colored" },
-  { name: "C", icon: "devicon-c-plain colored" },
-  { name: "Python", icon: "devicon-python-plain colored" },
-  { name: "JavaScript", icon: "devicon-javascript-plain colored" },
-  { name: "TypeScript", icon: "devicon-typescript-plain colored" },
-  { name: "C++", icon: "devicon-cplusplus-plain colored" },
-  { name: "MongoDB Atlas", icon: "devicon-mongodb-plain colored" },
-  { name: "PostgreSQL", icon: "devicon-postgresql-plain colored" },
-  { name: "MySQL", icon: "devicon-mysql-plain colored" },
-  { name: "HTML", icon: "devicon-html5-plain colored" },
-  { name: "CSS", icon: "devicon-css3-plain colored" },
-];

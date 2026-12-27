@@ -1,62 +1,50 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import Footer from "./components/footer";
+import Header from "./components/header";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const mona = localFont({
+  src: "./fonts/mona-sans.woff2",
+  variable: "--font-mona",
+  weight: "200 900",
+  declarations: [{ prop: "font-stretch", value: "75% 125%" }],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const martian = localFont({
+  src: "./fonts/martian-mono.woff2",
+  variable: "--font-martian",
+  weight: "100 800",
+  declarations: [{ prop: "font-stretch", value: "75% 112.5%" }],
+  adjustFontFallback: false,
 });
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  weight: "400",
-  subsets: ["latin"],
-});
+const title = "Gaurav Patil, agentic AI engineer";
+const description =
+  "I build AI agents that do real work and know when to ask. Healthcare agents at Digital Health Associates, and OpenDual, an open-source personal agent.";
 
 export const metadata: Metadata = {
-  title: "Gaurav Patil · Agentic AI Engineer",
-  description:
-    "Portfolio of Gaurav Patil — Agentic AI Engineer specializing in LLM AI Agents, Multi-Agent Systems, and Enterprise RAG Solutions.",
-  icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-  },
+  metadataBase: new URL("https://gaurav.social"),
+  title: { default: title, template: "%s, Gaurav Patil" },
+  description,
+  openGraph: { title, description, url: "/", siteName: "Gaurav Patil", type: "website" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#08080a" };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark">
-      <head>
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
-        />
-      </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} antialiased`}
-      >
-        {/* SVG rough filter defs for organic hand-drawn annotations from Opensource UI */}
-        <svg className="absolute h-0 w-0 pointer-events-none" aria-hidden="true">
-          <defs>
-            <filter id="hd-rough" x="-30%" y="-30%" width="160%" height="160%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="4" result="n" />
-              <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
-            </filter>
-            <filter id="hd-rough-soft" x="-30%" y="-30%" width="160%" height="160%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="11" result="n2" />
-              <feDisplacementMap in="SourceGraphic" in2="n2" scale="1.5" xChannelSelector="R" yChannelSelector="G" />
-            </filter>
-          </defs>
-        </svg>
+    <html lang="en" data-scroll-behavior="smooth" className={`${mona.variable} ${martian.variable}`}>
+      <body>
+        <a
+          href="#main"
+          className="sr-only z-30 bg-ink text-page focus:not-sr-only focus:fixed focus:px-4 focus:py-2 focus:top-3 focus:left-4"
+        >
+          Skip to content
+        </a>
+        <Header />
         {children}
+        <Footer />
       </body>
     </html>
   );

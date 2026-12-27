@@ -1,260 +1,177 @@
-"use client";
-
-import React from "react";
+import type { ReactNode } from "react";
 import { Timeline } from "@/components/ui/timeline";
-import { Briefcase, Building2, Calendar, MapPin, CheckCircle2 } from "lucide-react";
-import { AnnotatedWord } from "@/components/ui/annotated-heading";
+import { cn } from "@/lib/utils";
+import { SectionHeading } from "./section-heading";
+
+type Checkpoint = { date: string; title: string; note?: string; milestone?: boolean };
+
+const college: Checkpoint[] = [
+  { date: "Nov 2022", title: "College started", milestone: true },
+  { date: "Oct 2023", title: "M-toolKit", note: "My first desktop app, a student toolkit in Java" },
+  { date: "Jan 2025", title: "E-Store", note: "A full shop with Angular and Spring Boot" },
+  { date: "Mar 2025", title: "Bone Fracture Detection", note: "Finding fractures on X-rays with YOLO" },
+  { date: "Jul 2025", title: "NextCV Coach", note: "AI feedback on your CV" },
+  { date: "Aug 2025", title: "Briefly", note: "arXiv papers as short stories" },
+  { date: "Sep 2025", title: "OrthoAssist", note: "The X-ray idea, rebuilt around agents" },
+  {
+    date: "2025",
+    title: "Awards",
+    note: "Won the National Project Showcase and the Oscillations paper contest, top 20 at the PIWOT hackathon",
+  },
+  { date: "Jul 2026", title: "College completed", note: "CGPA 8.6 out of 10", milestone: true },
+];
+
+const outsideWork: Checkpoint[] = [
+  { date: "Sep 2026", title: "Agent Approval Testkit", note: "Checks that agents run only what a human approved" },
+  { date: "Nov 2026", title: "OpenDual", note: "My open-source personal agent, and what I’m building now", milestone: true },
+];
+
+const shipped = [
+  ["Agent runtime", "A reusable Python loop with tool policies, consent gates and support for three model providers."],
+  ["Voice and text companion", "A React Native and FastAPI app with real-time voice and memory that asks for consent."],
+  ["Live meeting agent", "Joins calls, reasons in the background and answers at a natural pause."],
+  ["Research RAG", "An agent that picks its own sources across news, video and papers."],
+];
+
+function Checkpoints({ items }: { items: Checkpoint[] }) {
+  return (
+    <ol className="relative max-w-[680px]">
+      <span aria-hidden="true" className="absolute inset-y-[22px] left-1 w-px bg-line-strong" />
+      {items.map(({ date, title, note, milestone }) => (
+        <li
+          key={title}
+          data-mark=""
+          className="group/cp relative grid py-2.5 pl-7 text-soft sm:grid-cols-[5.25rem_minmax(0,1fr)] sm:gap-4"
+        >
+          <span
+            aria-hidden="true"
+            className={cn(
+              "absolute top-[18px] left-0 size-[9px] rounded-full bg-[#3a3a3e] ring-4 ring-page transition-colors duration-350",
+              milestone ? "group-data-on/cp:bg-ink" : "group-data-on/cp:bg-agent",
+            )}
+          />
+          <span className="text-mute tabular-nums">{date}</span>
+          <p>
+            <b className="mr-1.5 font-[550] text-ink max-sm:block">{title}</b> {note}
+          </p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function Entry({
+  id,
+  dates,
+  place,
+  role,
+  org,
+  children,
+}: {
+  id?: string;
+  dates: string;
+  place: string;
+  role: string;
+  org: string;
+  children: ReactNode;
+}) {
+  return (
+    <li
+      id={id}
+      data-mark=""
+      className="group/ev relative grid gap-3.5 pb-16 pl-9 last:pb-5 md:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] md:gap-8 md:pb-22 md:pl-15 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]"
+    >
+      <span
+        aria-hidden="true"
+        className="absolute top-2.5 left-px size-3.5 rounded-full border-2 border-[#3a3a3e] bg-page transition-colors duration-350 group-data-on/ev:border-agent group-data-on/ev:bg-agent md:left-[9px]"
+      />
+      <div className="self-start md:sticky md:top-26">
+        <p className="text-[1.6rem] leading-[1.1] font-medium tracking-[-.035em] text-balance text-[#77777c] transition-colors duration-350 group-data-on/ev:text-ink lg:text-[clamp(1.6rem,2.7vw,2.2rem)]">
+          {dates}
+        </p>
+        <p className="mt-2 text-sm text-mute">{place}</p>
+      </div>
+      <div>
+        <h3 className="text-2xl leading-tight font-[550] tracking-[-.025em]">{role}</h3>
+        <p className="mt-1 text-soft">{org}</p>
+        {children}
+      </div>
+    </li>
+  );
+}
+
+function LatencyChart() {
+  return (
+    <div
+      role="img"
+      aria-label="Response time on a patient-facing agent fell from about 15 seconds to about 9 seconds"
+      className="mt-7 max-w-[640px] rounded-2xl border border-line bg-raised px-6 pt-5 pb-6"
+    >
+      <p className="font-[550]">Response time on a patient-facing agent</p>
+      <div className="mt-3 grid grid-cols-[3.75rem_1fr] items-center gap-3 text-sm text-soft">
+        <span>Before</span>
+        <span className="flex h-8 items-center rounded-lg bg-[#2a2a2e] pl-3 font-[550] text-ink">about 15 s</span>
+        <span>After</span>
+        <span className="flex h-8 w-[60%] items-center rounded-lg bg-agent pl-3 font-[550] whitespace-nowrap text-[#07142f]">
+          about 9 s
+        </span>
+      </div>
+    </div>
+  );
+}
 
 export default function ExperienceSection() {
-  const data = [
-    {
-      title: "2026 · Present",
-      content: (
-        <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-7 shadow-2xl shadow-black/40 backdrop-blur-xl transition-all duration-300 hover:border-white/20 hover:bg-white/[0.045]">
-          {/* Company & Role Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4 mb-4">
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <h4 className="text-xl font-bold text-white sm:text-2xl tracking-tight">
-                  Agentic AI Engineer
-                </h4>
-                <span className="rounded-md border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 text-[11px] font-medium text-cyan-300">
-                  Full-time
-                </span>
-                <span className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-300 inline-flex items-center gap-1">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  Active Role
-                </span>
-              </div>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/60 mt-1.5">
-                <span className="flex items-center gap-1 font-semibold text-white/80">
-                  <Building2 className="h-3.5 w-3.5 text-cyan-300" />
-                  Digital Health Associates Pvt. Ltd
-                </span>
-                <span>•</span>
-                <span className="flex items-center gap-1">
-                  <Calendar className="h-3.5 w-3.5 text-blue-300" />
-                  Jun 2026 – Present (4 mos)
-                </span>
-                <span>•</span>
-                <span className="flex items-center gap-1">
-                  <MapPin className="h-3.5 w-3.5 text-purple-300" />
-                  Remote
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Role Description */}
-          <p className="text-sm leading-relaxed text-white/75 sm:text-[15px]">
-            Leading the architectural design and deployment of autonomous agentic systems, multi-agent collaboration frameworks, and tool-augmented LLM orchestration pipelines.
-          </p>
-
-          {/* Key Contributions / Highlights */}
-          <div className="mt-4 space-y-2.5">
-            {[
-              "Architected multi-agent collaborative graphs using LangGraph and CrewAI for autonomous planning, deterministic routing, and multi-step task execution.",
-              "Engineered robust tool-calling and self-correcting agent execution loops with strict Pydantic schemas, validation filters, and automated fallback recovery.",
-              "Optimized context-window utilization, dynamic token pruning, and persistent state management across distributed multi-turn agent sessions.",
-            ].map((highlight, idx) => (
-              <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-white/70 leading-relaxed">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-cyan-400 mt-0.5" />
-                <span>{highlight}</span>
-              </div>
-            ))}
-          </div>
-
-          {/* Skills Chips */}
-          <div className="mt-5 flex flex-wrap gap-1.5 pt-3 border-t border-white/[0.06]">
-            {[
-              "Agentic AI",
-              "Multi-Agent Systems",
-              "LangGraph",
-              "CrewAI",
-              "Tool Calling",
-              "Autonomous Workflows",
-              "Structured Outputs",
-              "Python",
-            ].map((skill) => (
-              <span
-                key={skill}
-                className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-white/75 transition-colors hover:border-cyan-400/30 hover:text-white"
-              >
-                {skill}
-              </span>
-            ))}
-          </div>
-        </div>
-      ),
-    },
-    {
-      title: "2025 – 2026",
-      content: (
-        <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-7 shadow-2xl shadow-black/40 backdrop-blur-xl transition-all duration-300 hover:border-white/20 hover:bg-white/[0.045]">
-          {/* Company & Role Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4 mb-4">
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <h4 className="text-xl font-bold text-white sm:text-2xl tracking-tight">
-                  AI Engineer
-                </h4>
-                <span className="rounded-md border border-purple-500/30 bg-purple-500/10 px-2 py-0.5 text-[11px] font-medium text-purple-300">
-                  Internship
-                </span>
-                <span className="text-xs text-white/50 font-mono">
-                  6 mos
-                </span>
-              </div>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/60 mt-1.5">
-                <span className="flex items-center gap-1 font-semibold text-white/80">
-                  <Building2 className="h-3.5 w-3.5 text-cyan-300" />
-                  Digital Health Associates Pvt. Ltd
-                </span>
-                <span>•</span>
-                <span className="flex items-center gap-1">
-                  <Calendar className="h-3.5 w-3.5 text-blue-300" />
-                  Dec 2025 – May 2026
-                </span>
-                <span>•</span>
-                <span className="flex items-center gap-1">
-                  <MapPin className="h-3.5 w-3.5 text-purple-300" />
-                  Remote
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Role Description */}
-          <p className="text-sm leading-relaxed text-white/75 sm:text-[15px]">
-            Built and integrated machine learning and LLM-powered solutions into enterprise systems, collaborating with engineering teams to develop scalable backend services and intelligent agents.
-          </p>
-
-          {/* Key Contributions / Highlights */}
-          <div className="mt-4 space-y-2.5">
-            {[
-              "Constructed high-accuracy Retrieval-Augmented Generation (RAG) pipelines leveraging hybrid search, vector embeddings, and cross-encoder re-ranking for contextual precision.",
-              "Integrated vector databases (Qdrant, Chroma, Pinecone) with chunking strategies tailored for dense technical and healthcare document indexing.",
-              "Engineered scalable FastAPI microservices and asynchronous inference pipelines to serve LLM agents with low latency and streaming outputs.",
-            ].map((highlight, idx) => (
-              <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-white/70 leading-relaxed">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-purple-400 mt-0.5" />
-                <span>{highlight}</span>
-              </div>
-            ))}
-          </div>
-
-          {/* Skills Chips */}
-          <div className="mt-5 flex flex-wrap gap-1.5 pt-3 border-t border-white/[0.06]">
-            {[
-              "RAG Systems",
-              "Vector Databases",
-              "LLMs",
-              "FastAPI",
-              "Semantic Search",
-              "Qdrant",
-              "ChromaDB",
-              "PyTorch",
-            ].map((skill) => (
-              <span
-                key={skill}
-                className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-white/75 transition-colors hover:border-purple-400/30 hover:text-white"
-              >
-                {skill}
-              </span>
-            ))}
-          </div>
-        </div>
-      ),
-    },
-    {
-      title: "2024 – 2025",
-      content: (
-        <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-7 shadow-2xl shadow-black/40 backdrop-blur-xl transition-all duration-300 hover:border-white/20 hover:bg-white/[0.045]">
-          {/* Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4 mb-4">
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <h4 className="text-xl font-bold text-white sm:text-2xl tracking-tight">
-                  Applied AI &amp; Open-Source Research
-                </h4>
-                <span className="rounded-md border border-blue-500/30 bg-blue-500/10 px-2 py-0.5 text-[11px] font-medium text-blue-300">
-                  Projects &amp; Systems
-                </span>
-              </div>
-              <p className="text-xs text-white/60 mt-1.5">
-                Focus on Computer Vision, Deep Learning, and Transformer Pipelines
-              </p>
-            </div>
-          </div>
-
-          {/* Description */}
-          <p className="text-sm leading-relaxed text-white/75 sm:text-[15px]">
-            Designed and deployed end-to-end intelligent applications spanning aerial object detection, multimodal diagnostic assistants, and client-side neural summarization pipelines.
-          </p>
-
-          {/* Highlights */}
-          <div className="mt-4 space-y-2.5">
-            {[
-              "Developed aerial imagery analysis models using YOLOv11 for tree enumeration, reaching 92% precision with custom dataset augmentation.",
-              "Created multimodal orthopedic diagnostic system combining YOLO fracture bounding-box detection with fine-tuned Qwen-2.5 treatment suggestions.",
-              "Implemented client-side on-device Xenova transformer pipelines in Briefly (arXiv reader) for instant zero-server research paper summarization.",
-            ].map((highlight, idx) => (
-              <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-white/70 leading-relaxed">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-400 mt-0.5" />
-                <span>{highlight}</span>
-              </div>
-            ))}
-          </div>
-
-          {/* Skills Chips */}
-          <div className="mt-5 flex flex-wrap gap-1.5 pt-3 border-t border-white/[0.06]">
-            {[
-              "Computer Vision",
-              "YOLOv11",
-              "Deep Learning",
-              "Transformers",
-              "Qwen-2.5",
-              "Xenova Pipelines",
-              "Next.js",
-              "Flask",
-            ].map((skill) => (
-              <span
-                key={skill}
-                className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-white/75 transition-colors hover:border-blue-400/30 hover:text-white"
-              >
-                {skill}
-              </span>
-            ))}
-          </div>
-        </div>
-      ),
-    },
-  ];
-
   return (
-    <section id="experience" className="relative w-full bg-black py-4 sm:py-8">
-      <Timeline
-        badge={
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1.5 text-xs font-medium text-cyan-200 backdrop-blur-sm">
-            <Briefcase className="h-3.5 w-3.5" aria-hidden="true" />
-            Career Journey
+    <section id="experience" className="container-page scroll-mt-0 py-24 md:-scroll-mt-4 md:py-36">
+      <SectionHeading title="Experience" />
+      <Timeline>
+        <Entry
+          dates="Nov 2022 to Jul 2026"
+          place="College"
+          role="B.E. in Computer Engineering"
+          org="Vidyavardhini’s College of Engineering and Technology, Vasai"
+        >
+          <div className="mt-6">
+            <Checkpoints items={college} />
           </div>
-        }
-        title={
-          <h2 className="mb-3 font-serif text-3xl font-normal tracking-tight text-white sm:text-4xl lg:text-[2.85rem] leading-[1.15]">
-            Work{" "}
-            <AnnotatedWord variant="cyan-brush" badge="Active" badgeColor="green">
-              Experience
-            </AnnotatedWord>
-          </h2>
-        }
-        description={
-          <p className="max-w-2xl px-2 text-sm leading-6 text-white/60 sm:text-base mx-auto">
-            A scroll-animated timeline of my journey architecting autonomous AI agents, enterprise RAG systems, and intelligent solutions.
+        </Entry>
+
+        <Entry
+          dates="Dec 2025 to Apr 2026"
+          place="Internship, remote"
+          role="AI Engineer Intern"
+          org="Digital Health Associates"
+        >
+          <p className="mt-4 max-w-[64ch] text-pretty text-[#d3d3d2]">
+            Joined during my final year. Built retrieval pipelines with hybrid search and re-ranking, and FastAPI services
+            that stream answers from LLM agents.
           </p>
-        }
-        data={data}
-      />
+        </Entry>
+
+        <Entry
+          id="current-role"
+          dates="2026 to now"
+          place="Full-time, remote"
+          role="Agentic AI Engineer"
+          org="Digital Health Associates"
+        >
+          <p className="mt-4 max-w-[64ch] text-pretty text-[#d3d3d2]">
+            The internship turned into a full-time role. I own AI and backend work on healthcare agents, from the model loop
+            to the app people hold.
+          </p>
+          <LatencyChart />
+          <ul className="mt-7 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+            {shipped.map(([title, text]) => (
+              <li key={title} className="text-soft">
+                <b className="block font-[550] text-ink">{title}</b>
+                {text}
+              </li>
+            ))}
+          </ul>
+          <h4 className="mt-9 mb-2 font-[550]">Outside work</h4>
+          <Checkpoints items={outsideWork} />
+        </Entry>
+      </Timeline>
     </section>
   );
 }
